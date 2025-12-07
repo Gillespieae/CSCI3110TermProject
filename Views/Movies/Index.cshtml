@@ -1,0 +1,143 @@
+@model IEnumerable<CSCI3110TermProject.Models.Entities.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h1>Movies</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Create New Movie</a>
+</p>
+
+<div class="mb-3">
+    <select id="genreFilter" class="form-select">
+        <option value="">Filter by Genre</option>
+        @foreach (var g in ViewBag.Genres)
+        {
+            <option value="@g.Id">@g.Name</option>
+        }
+    </select>
+</div>
+
+<div class="mb-3">
+    <input id="searchBox" type="text" class="form-control" placeholder="Search movies..." />
+</div>
+
+<div id="resultsContainer">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Poster</th>
+            <th>Genres</th>
+            <th>Actors</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var m in Model)
+{
+        <tr>
+            <td>@m.Title</td>
+            <td>@m.ReleaseYear</td>
+            <td>
+                @if (!string.IsNullOrEmpty(m.PosterUrl))
+                {
+                    <img src="@m.PosterUrl" style="max-height:120px;" />
+                }
+            </td>
+            <td>
+                @if (m.MovieGenres != null && m.MovieGenres.Any())
+                {
+                    @string.Join(", ", m.MovieGenres.Select(g => g.Genre.Name))
+                }
+                else
+                {
+                    <span class="text-muted">None</span>
+                }
+            </td>
+            <td>
+                @if (m.MovieActors != null && m.MovieActors.Any())
+                {
+                    @string.Join(", ", m.MovieActors.Select(a => a.Actor.Name))
+                }
+                else
+                {
+                    <span class="text-muted">None</span>
+                }
+            </td>
+            <td>
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@m.Id">Details</a>
+                <a class="btn btn-warning" asp-action="Edit" asp-route-id="@m.Id">Edit</a>
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@m.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+
+<script>
+    const searchBox = document.getElementById("searchBox");
+    const genreFilter = document.getElementById("genreFilter");
+    const resultsContainer = document.getElementById("resultsContainer");
+
+    async function renderTable(data) {
+        let html = `
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Poster</th>
+            <th>Genres</th>
+            <th>Actors</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        `;
+
+        data.forEach(m => {
+            html += `
+        <tr>
+            <td>${m.title}</td>
+            <td>${m.releaseYear}</td>
+            <td>${m.posterUrl ? `<img src="${m.posterUrl}" style="max-height:120px;" />` : ""}</td>
+            <td>${m.movieGenres && m.movieGenres.length > 0 ? m.movieGenres.map(g => g.genre.name).join(", ") : "<span class='text-muted'>None</span>"}</td>
+            <td>${m.movieActors && m.movieActors.length > 0 ? m.movieActors.map(a => a.actor.name).join(", ") : "<span class='text-muted'>None</span>"}</td>
+            <td>
+                <a class="btn btn-info" href="/Movies/Details/${m.id}">Details</a>
+                <a class="btn btn-warning" href="/Movies/Edit/${m.id}">Edit</a>
+                <a class="btn btn-danger" href="/Movies/Delete/${m.id}">Delete</a>
+            </td>
+        </tr>
+            `;
+        });
+
+        html += "</tbody></table>";
+        resultsContainer.innerHTML = html;
+    }
+
+    searchBox.addEventListener("keyup", async () => {
+        const query = searchBox.value;
+        const response = await fetch(`/api/movies/search?query=${query}`);
+        const data = await response.json();
+        renderTable(data);
+    });
+
+    genreFilter.addEventListener("change", async () => {
+        const id = genreFilter.value;
+
+        if (id === "") {
+            location.reload();
+            return;
+        }
+
+        const response = await fetch(`/api/movies/byGenre/${id}`);
+        const data = await response.json();
+        renderTable(data);
+    });
+</script>

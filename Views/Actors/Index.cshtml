@@ -1,0 +1,28 @@
+@model IEnumerable<CSCI3110TermProject.Models.Entities.Actor>
+
+<h1>Actors</h1>
+
+<p>
+    <a href="/Actors/Create" class="btn btn-primary">Create New Actor</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var a in Model)
+{
+        <tr>
+            <td>@a.Name</td>
+            <td>
+                <a href="/Actors/Edit/@a.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/Actors/Delete/@a.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+@model CSCI3110TermProject.Models.Entities.Actor
+
+<h1>Create Actor</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary mt-3">Create</button>
+</form>

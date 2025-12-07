@@ -1,0 +1,28 @@
+@model IEnumerable<CSCI3110TermProject.Models.Entities.Genre>
+
+<h1>Genres</h1>
+
+<p>
+    <a href="/Genres/Create" class="btn btn-primary">Create New Genre</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var g in Model)
+{
+        <tr>
+            <td>@g.Name</td>
+            <td>
+                <a href="/Genres/Edit/@g.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/Genres/Delete/@g.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

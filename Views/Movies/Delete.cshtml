@@ -1,0 +1,11 @@
+@model CSCI3110TermProject.Models.Entities.Movie
+
+<h1>Delete Movie</h1>
+
+<p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="/Movies" class="btn btn-secondary">Cancel</a>
+</form>

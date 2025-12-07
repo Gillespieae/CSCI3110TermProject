@@ -1,0 +1,11 @@
+@model CSCI3110TermProject.Models.Entities.Actor
+
+<h1>Delete Actor</h1>
+
+<p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a href="/Actors" class="btn btn-secondary">Cancel</a>
+</form>
